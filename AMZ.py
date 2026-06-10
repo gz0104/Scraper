@@ -99,6 +99,42 @@ def amazon_best_sellers(max_item=15):
     except Exception as e:
         print("Error:", e)
 
+def get_movers_shakers():
+    target_urls = [
+        "https://www.amazon.com/gp/movers-and-shakers",
+        "https://www.amazon.com/gp/movers-and-shakers/beauty",
+    ]
+
+    run_input = {
+        "tcategoryUrls": target_urls,
+        "marketPlace": "US",
+        "maxItems": 20
+    }
+
+    try:
+        run = client.actor("automation-lab/amazon-bestsellers-scraper").call(run_input=run_input)
+
+        dataset_items = client.dataset(run.default_dataset_id).list_items().items
+        print(f"Run completed: {len(dataset_items)} datasets")
+
+        for item in dataset_items:
+            category = item.get("CategoryName", "Unknown Category")
+            rank = item.get("rank")
+            name = item.get("name")
+
+            print(f"[{category}] #{rank} - {name[:75]}")
+
+        df = pd.DataFrame(dataset_items)
+        df.to_csv(
+            "amazon_movers&shakers.csv",
+            index=False,
+        )
+
+        print(df.head())
+
+    except Exception as e:
+        print("Error:", e)
+
 
 if __name__ == "__main__":
     # products = get_amazon_best_sellers("software")
@@ -110,5 +146,6 @@ if __name__ == "__main__":
     #         f"({product['product_price']})"
     #     )
 
-    amazon_best_sellers()
+    #amazon_best_sellers()
+    get_movers_shakers()
 
