@@ -123,15 +123,32 @@ def get_product_list(region,page_num=1,page_size=10,**filters):
 if __name__ == "__main__":
     #get_trending_tiktok()
 
-    products = get_trending_products(
-        product_id='1729649010208641832',
-        start_date="2026-04-01",
-        end_date="2026-05-01",
+    # products = get_trending_products(
+    #     product_id='1729649010208641832',
+    #     start_date="2026-04-01",
+    #     end_date="2026-05-01",
+    # )
+    #
+    # for row in products["data"]:
+    #     print(
+    #         f"{row['dt']} | "
+    #         f"Sales: {row['total_sale_cnt']} | "
+    #         f"GMV: {row['total_sale_gmv_amt']}"
+    #     )
+
+    products = get_product_list(
+        region="US",
+        sales_trend_flag=1,
+        min_total_sale_cnt=1000,
+        max_total_sale_cnt=10000,
+        max_total_ifl_cnt=20,
+        max_total_video_cnt=50,
+        product_sort_field=4,
+        sort_type=1
     )
 
-    for row in products["data"]:
+    for p in products["data"]:
         print(
-            f"{row['dt']} | "
-            f"Sales: {row['total_sale_cnt']} | "
-            f"GMV: {row['total_sale_gmv_amt']}"
+            p['product_name'],
+            p['total_sale_cnt']
         )
